@@ -1,7 +1,10 @@
+import java.util.ArrayList;
+
 public class Equipment{
     private String name;
     private boolean borrowed;
     private User checked;
+    public static ArrayList<Equipment> equipmentList=new ArrayList<>();
 
     public String getName(){
         return name;
