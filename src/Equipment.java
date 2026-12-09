@@ -1,2 +1,34 @@
 public class Equipment{
+    private String name;
+    private boolean borrowed;
+    private User checked;
+
+    public String getName(){
+        return name;
+    }
+    public void setName(String name){
+        if(!name.isEmpty()){
+            this.name=name;
+        }
+        else{
+            System.out.println("Equipment name can not be empty.");
+        }
+    }
+    public boolean isBorrowed(){
+        return borrowed;
+    }
+    public void setBorrowed(boolean borrowed){
+        this.borrowed=borrowed;
+    }
+    public User getChecked(){
+        return checked;
+    }
+    public void setChecked(User checked){
+        if(checked!=null){
+            this.checked=checked;
+        }
+        else{
+            System.out.println("Checked out user cannot be null.");
+        }
+    }
 }
