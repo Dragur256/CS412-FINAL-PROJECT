@@ -1,6 +1,8 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 
 public class UserGUI{
     private JFrame jFrame;
@@ -9,8 +11,12 @@ public class UserGUI{
     private JButton addButton,deleteButton,editButton;
     private JScrollPane topPane,allEquipment;
     private JTextField nameField;
+    private JList<String> equipmentList;
+    private DefaultListModel<String> equipmentListModel;
     public UserGUI(){
         jFrame=new JFrame();
+        equipmentListModel=new DefaultListModel<>();
+        equipmentList=new JList<>(equipmentListModel);
         namePanel=new JPanel();
         adminBar=new JPanel();
         mainPanel=new JPanel();
@@ -22,7 +28,7 @@ public class UserGUI{
         deleteButton=new JButton("Delete selected");
         editButton=new JButton("Edit selected");
         topPane=new JScrollPane();
-        allEquipment=new JScrollPane();
+        allEquipment=new JScrollPane(equipmentList);
         nameField=new JTextField(15);
     }
     public void initializeUI(){
@@ -58,5 +64,11 @@ public class UserGUI{
     }
     public void setActionListenerAddButton(ActionListener listener){
         addButton.addActionListener(listener);
+    }
+    public void showEquipmentList(ArrayList<Equipment> equipment){
+        equipmentListModel.clear();
+        for(Equipment e:equipment){
+            equipmentListModel.addElement(e.getName());
+        }
     }
 }

@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 public class UserController{
     private UserGUI view;
@@ -11,6 +12,7 @@ public class UserController{
         this.usrModel=new UserModel();
         this.equipmentModel=new EquipmentModel();
         view.setActionListenerAddButton(new AddActionListenerAddEquipment());
+        getEquipment();
     }
     private class AddActionListenerAddEquipment implements ActionListener{
         @Override
@@ -19,6 +21,11 @@ public class UserController{
             Equipment eq=new Equipment();
             eq.setName(name);
             EquipmentModel.insertEquipment(eq);
+            getEquipment();
         }
+    }
+    private void getEquipment(){
+        ArrayList<Equipment> equipment=EquipmentModel.getAllEquipment();
+        view.showEquipmentList(equipment);
     }
 }

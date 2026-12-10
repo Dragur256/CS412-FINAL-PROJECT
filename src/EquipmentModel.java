@@ -1,10 +1,9 @@
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
+import java.util.ArrayList;
 
 public class EquipmentModel{
     private static Connection connection;
+    private static ArrayList<Equipment> equipment=new ArrayList<>();
     public EquipmentModel(){
         try{
             connection=EquipmentDatabaseConnection.getConnection();
@@ -40,5 +39,21 @@ public class EquipmentModel{
         }catch(SQLException exc){
             throw new RuntimeException(exc);
         }
+    }
+    public static ArrayList<Equipment> getAllEquipment(){
+        String cmdSelect = "SELECT equipmentName,rented FROM equipment";
+        try{
+            Statement statement=connection.createStatement();
+            ResultSet resultSet=statement.executeQuery(cmdSelect);
+            while(resultSet.next()){
+                Equipment eq=new Equipment();
+                eq.setName(resultSet.getString("equipmentName"));
+                equipment.add(eq);
+            }
+            resultSet.close();
+        }catch(SQLException e){
+            throw new RuntimeException(e);
+        }
+        return equipment;
     }
 }
