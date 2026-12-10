@@ -1,3 +1,5 @@
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class Equipment{
@@ -52,5 +54,8 @@ public class Equipment{
             borrowed=false;
             checked=null;
         }
+    }
+    public void prepareInsertStatement(PreparedStatement ps) throws SQLException{
+        ps.setString(1,getName());
     }
 }

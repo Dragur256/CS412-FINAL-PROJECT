@@ -53,10 +53,10 @@ public class UserGUI{
         jFrame.setSize(700,600);
         jFrame.setVisible(true);
     }
-    public void addActionListenerTestButton(ActionListener listener){
-
+    public String getNameField(){
+        return nameField.getText();
     }
-    public void setTextButton(String text){
-
+    public void setActionListenerAddButton(ActionListener listener){
+        addButton.addActionListener(listener);
     }
 }
