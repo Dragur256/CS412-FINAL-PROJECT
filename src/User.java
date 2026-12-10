@@ -31,6 +31,7 @@ public class User{
     public void rentEquipment(Equipment equipment){
         if(equipment!=null){
             borrowed.add(equipment);
+            equipment.borrowEquipment(this);
         }
         else{
             System.out.println("Rented equipment can not be null");
@@ -39,6 +40,7 @@ public class User{
     public Equipment returnEquipment(Equipment equipment){
         if(borrowed.contains(equipment)){
             borrowed.remove(equipment);
+            equipment.returnEqupiment();
             return equipment;
         }
         else{

@@ -34,4 +34,23 @@ public class Equipment{
             System.out.println("Checked out user cannot be null.");
         }
     }
+
+    public void borrowEquipment(User user){
+        if(borrowed){
+            System.out.println("This equipment is already checked out.");
+        }
+        else{
+            borrowed=true;
+            checked=user;
+        }
+    }
+    public void returnEqupiment(){
+        if(!borrowed){
+            System.out.println("This item has not been borrowed");
+        }
+        else{
+            borrowed=false;
+            checked=null;
+        }
+    }
 }

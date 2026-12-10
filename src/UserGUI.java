@@ -4,28 +4,59 @@ import java.awt.event.ActionListener;
 
 public class UserGUI{
     private JFrame jFrame;
-    private JPanel mainPanel;
-    private JButton testButton;
+    private JLabel myRentedLabel,rentedLabel,allLabel;
+    private JPanel mainPanel,adminPanel,namePanel,adminBar;
+    private JButton addButton,deleteButton,editButton;
+    private JScrollPane topPane,allEquipment;
+    private JTextField nameField;
     public UserGUI(){
         jFrame=new JFrame();
-        testButton=new JButton();
+        namePanel=new JPanel();
+        adminBar=new JPanel();
         mainPanel=new JPanel();
+        adminPanel=new JPanel();
+        myRentedLabel=new JLabel("My Equipment:");
+        rentedLabel=new JLabel("Rented Equipment:");
+        allLabel=new JLabel("All Equipment:");
+        addButton=new JButton("Add");
+        deleteButton=new JButton("Delete selected");
+        editButton=new JButton("Edit selected");
+        topPane=new JScrollPane();
+        allEquipment=new JScrollPane();
+        nameField=new JTextField(15);
     }
     public void initializeUI(){
+        namePanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        namePanel.add(new JLabel("Equipment Name:"));
+        namePanel.add(nameField);
+        adminPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        adminPanel.add(addButton);
+        adminPanel.add(editButton);
+        adminPanel.add(deleteButton);
+        adminBar.setLayout(new BorderLayout());
+        adminBar.add(namePanel,BorderLayout.WEST);
+        adminBar.add(adminPanel,BorderLayout.EAST);
+        adminBar.add(rentedLabel,BorderLayout.SOUTH);
+
         mainPanel.setLayout(new BoxLayout(mainPanel,BoxLayout.Y_AXIS));
-        testButton.setText("I am a test button!");
-        mainPanel.add(testButton);
+        topPane.setPreferredSize(new Dimension(500,200));
+        allEquipment.setPreferredSize(new Dimension(500,200));
+        mainPanel.add(topPane);
+        mainPanel.add(allLabel);
+        mainPanel.add(allEquipment);
+
         jFrame.setLayout(new BorderLayout());
+        jFrame.add(adminBar,BorderLayout.NORTH);
         jFrame.add(mainPanel, BorderLayout.CENTER);
         jFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         jFrame.pack();
-        jFrame.setSize(500,400);
+        jFrame.setSize(700,600);
         jFrame.setVisible(true);
     }
     public void addActionListenerTestButton(ActionListener listener){
-        testButton.addActionListener(listener);
+
     }
     public void setTextButton(String text){
-        testButton.setText(text);
+
     }
 }
