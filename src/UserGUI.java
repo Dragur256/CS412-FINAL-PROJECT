@@ -60,7 +60,9 @@ public class UserGUI{
         mainPanel.add(allEquipment);
 
         jFrame.setLayout(new BorderLayout());
-        jFrame.add(adminBar,BorderLayout.NORTH);
+        if(LoggedUser.isAdmin){
+            jFrame.add(adminBar,BorderLayout.NORTH);
+        }
         jFrame.add(mainPanel, BorderLayout.CENTER);
         jFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         jFrame.pack();
