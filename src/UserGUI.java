@@ -12,8 +12,8 @@ public class UserGUI{
     private JButton addButton,deleteButton,editButton;
     private JScrollPane topPane,allEquipment;
     private JTextField nameField;
-    private JList<String> equipmentList,rentedList;
-    private DefaultListModel<String> equipmentListModel,rentedModel;
+    private JList<Equipment> equipmentList,rentedList;
+    private DefaultListModel<Equipment> equipmentListModel,rentedModel;
     public UserGUI(){
         jFrame=new JFrame();
         equipmentListModel=new DefaultListModel<>();
@@ -71,13 +71,13 @@ public class UserGUI{
     public void showEquipmentList(ArrayList<Equipment> equipment){
         equipmentListModel.clear();
         for(Equipment e:equipment){
-            equipmentListModel.addElement(e.toString());
+            equipmentListModel.addElement(e);
             if(e.isBorrowed()){
-                rentedModel.addElement(e.toString());
+                rentedModel.addElement(e);
             }
         }
     }
-    public String getSelectedAllEquipmentList(){
+    public Equipment getSelectedAllEquipmentList(){
         return equipmentList.getSelectedValue();
     }
     public void AddSelectAllEquipmentListListener(ListSelectionListener listener){
@@ -85,6 +85,9 @@ public class UserGUI{
     }
     public void AddSelectRentedEquipmentListListener(ListSelectionListener listener){
         rentedList.addListSelectionListener(listener);
+    }
+    public void AddEditButtonListener(ActionListener listener){
+        editButton.addActionListener(listener);
     }
     public void setNameField(String name){
         nameField.setText(name);

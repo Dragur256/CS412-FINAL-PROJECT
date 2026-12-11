@@ -15,6 +15,7 @@ public class UserController{
         this.equipmentModel=new EquipmentModel();
         view.setActionListenerAddButton(new AddActionListenerAddEquipment());
         view.AddSelectAllEquipmentListListener(new EquipmentSelectListener());
+        view.AddEditButtonListener(new UpdateButtonListener());
         getEquipment();
     }
     private class AddActionListenerAddEquipment implements ActionListener{
@@ -34,12 +35,22 @@ public class UserController{
     private class EquipmentSelectListener implements ListSelectionListener{
         @Override
         public void valueChanged(ListSelectionEvent e){
-            String chosen=view.getSelectedAllEquipmentList();
+            Equipment chosen=view.getSelectedAllEquipmentList();
             if(!e.getValueIsAdjusting()){
                 if(chosen!=null){
-                    view.setNameField(chosen.split(" - ")[0]);
+                    view.setNameField(chosen.toString().split(" - ")[0]);
                 }
             }
+        }
+    }
+    private class UpdateButtonListener implements ActionListener{
+
+        @Override
+        public void actionPerformed(ActionEvent e){
+            Equipment chosen=view.getSelectedAllEquipmentList();
+            String name=view.getNameField();
+            EquipmentModel.updateEquipment(chosen,name);
+            getEquipment();
         }
     }
 }

@@ -58,6 +58,10 @@ public class Equipment{
     public void prepareInsertStatement(PreparedStatement ps) throws SQLException{
         ps.setString(1,getName());
     }
+    public void prepareUpdateStatement(PreparedStatement ps,String newName) throws SQLException{
+        ps.setString(1,newName);
+        ps.setString(2,getName());
+    }
 
     @Override
     public String toString(){

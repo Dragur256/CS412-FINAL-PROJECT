@@ -57,4 +57,15 @@ public class EquipmentModel{
         }
         return equipment;
     }
+    public static void updateEquipment(Equipment eq,String newName){
+        String cmdUpdate="UPDATE equipment SET equipmentName=?,rented=1 WHERE equipmentName=?";
+        try{
+            PreparedStatement preparedStatement=connection.prepareStatement(cmdUpdate);
+            eq.prepareUpdateStatement(preparedStatement,newName);
+            preparedStatement.execute();
+            System.out.println("UPDATED "+eq.getName());
+        }catch(SQLException e){
+            throw new RuntimeException(e);
+        }
+    }
 }
