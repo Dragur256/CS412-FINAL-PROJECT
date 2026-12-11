@@ -35,8 +35,10 @@ public class UserController{
         @Override
         public void valueChanged(ListSelectionEvent e){
             String chosen=view.getSelectedAllEquipmentList();
-            if(chosen!=null){
-                view.setNameField(chosen.split(" - ")[0]);
+            if(!e.getValueIsAdjusting()){
+                if(chosen!=null){
+                    view.setNameField(chosen.split(" - ")[0]);
+                }
             }
         }
     }

@@ -45,6 +45,7 @@ public class EquipmentModel{
         try{
             Statement statement=connection.createStatement();
             ResultSet resultSet=statement.executeQuery(cmdSelect);
+            equipment.clear();
             while(resultSet.next()){
                 Equipment eq=new Equipment();
                 eq.setName(resultSet.getString("equipmentName"));
