@@ -68,4 +68,15 @@ public class EquipmentModel{
             throw new RuntimeException(e);
         }
     }
+    public static void deleteEquipment(Equipment eq){
+        String cmdDelete="DELETE FROM equipment WHERE equipmentName=? AND rented=?";
+        try{
+            PreparedStatement preparedStatement=connection.prepareStatement(cmdDelete);
+            eq.prepareDeleteStatement(preparedStatement);
+            preparedStatement.execute();
+            System.out.println("DELETED "+eq.getName());
+        }catch(SQLException e){
+            throw new RuntimeException(e);
+        }
+    }
 }

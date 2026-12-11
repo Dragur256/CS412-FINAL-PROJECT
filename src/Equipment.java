@@ -62,6 +62,10 @@ public class Equipment{
         ps.setString(1,newName);
         ps.setString(2,getName());
     }
+    public void prepareDeleteStatement(PreparedStatement ps) throws SQLException{
+        ps.setString(1,getName());
+        ps.setBoolean(2,borrowed);
+    }
 
     @Override
     public String toString(){

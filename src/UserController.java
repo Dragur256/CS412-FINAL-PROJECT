@@ -16,6 +16,7 @@ public class UserController{
         view.setActionListenerAddButton(new AddActionListenerAddEquipment());
         view.AddSelectAllEquipmentListListener(new EquipmentSelectListener());
         view.AddEditButtonListener(new UpdateButtonListener());
+        view.AddDeleteButtonListener(new DeleteButtonListener());
         getEquipment();
     }
     private class AddActionListenerAddEquipment implements ActionListener{
@@ -50,6 +51,14 @@ public class UserController{
             Equipment chosen=view.getSelectedAllEquipmentList();
             String name=view.getNameField();
             EquipmentModel.updateEquipment(chosen,name);
+            getEquipment();
+        }
+    }
+    private class DeleteButtonListener implements ActionListener{
+        @Override
+        public void actionPerformed(ActionEvent e){
+            Equipment chosen=view.getSelectedAllEquipmentList();
+            EquipmentModel.deleteEquipment(chosen);
             getEquipment();
         }
     }

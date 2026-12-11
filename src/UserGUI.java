@@ -86,6 +86,9 @@ public class UserGUI{
     public void AddSelectRentedEquipmentListListener(ListSelectionListener listener){
         rentedList.addListSelectionListener(listener);
     }
+    public void AddDeleteButtonListener(ActionListener listener){
+        deleteButton.addActionListener(listener);
+    }
     public void AddEditButtonListener(ActionListener listener){
         editButton.addActionListener(listener);
     }
