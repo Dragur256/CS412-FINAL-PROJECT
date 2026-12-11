@@ -7,11 +7,12 @@ import java.util.ArrayList;
 
 public class UserGUI{
     private JFrame jFrame;
-    private JLabel myRentedLabel,rentedLabel,allLabel;
+    private JLabel myRentedLabel,rentedLabel,allLabel,checkboxLabel;
     private JPanel mainPanel,adminPanel,namePanel,adminBar;
     private JButton addButton,deleteButton,editButton;
     private JScrollPane topPane,allEquipment;
     private JTextField nameField;
+    private JCheckBox rentedBox;
     private JList<Equipment> equipmentList,rentedList;
     private DefaultListModel<Equipment> equipmentListModel,rentedModel;
     public UserGUI(){
@@ -20,17 +21,19 @@ public class UserGUI{
         rentedModel=new DefaultListModel<>();
         equipmentList=new JList<>(equipmentListModel);
         rentedList=new JList<>(rentedModel);
+        rentedBox=new JCheckBox();
         namePanel=new JPanel();
         adminBar=new JPanel();
         mainPanel=new JPanel();
         adminPanel=new JPanel();
         myRentedLabel=new JLabel("My Equipment:");
         rentedLabel=new JLabel("Rented Equipment:");
+        checkboxLabel=new JLabel("Rented?");
         allLabel=new JLabel("All Equipment:");
         addButton=new JButton("Add");
         deleteButton=new JButton("Delete selected");
         editButton=new JButton("Edit selected");
-        topPane=new JScrollPane();
+        topPane=new JScrollPane(rentedList);
         allEquipment=new JScrollPane(equipmentList);
         nameField=new JTextField(15);
     }
@@ -39,6 +42,8 @@ public class UserGUI{
         namePanel.add(new JLabel("Equipment Name:"));
         namePanel.add(nameField);
         adminPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        adminPanel.add(checkboxLabel);
+        adminPanel.add(rentedBox);
         adminPanel.add(addButton);
         adminPanel.add(editButton);
         adminPanel.add(deleteButton);
@@ -70,6 +75,7 @@ public class UserGUI{
     }
     public void showEquipmentList(ArrayList<Equipment> equipment){
         equipmentListModel.clear();
+        rentedModel.clear();
         for(Equipment e:equipment){
             equipmentListModel.addElement(e);
             if(e.isBorrowed()){
@@ -94,5 +100,8 @@ public class UserGUI{
     }
     public void setNameField(String name){
         nameField.setText(name);
+    }
+    public boolean getCheckboxState(){
+        return rentedBox.isSelected();
     }
 }

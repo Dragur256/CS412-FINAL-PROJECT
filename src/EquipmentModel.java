@@ -29,7 +29,7 @@ public class EquipmentModel{
         }
     }
     public static boolean insertEquipment(Equipment e){
-        String cmdInsert="INSERT INTO equipment (equipmentName,rented,rentedUsrId) VALUES(?,false,null);";
+        String cmdInsert="INSERT INTO equipment (equipmentName,rented,rentedUsrId) VALUES(?,?,null);";
         try{
             PreparedStatement preparedStatement=connection.prepareStatement(cmdInsert);
             e.prepareInsertStatement(preparedStatement);
@@ -49,6 +49,7 @@ public class EquipmentModel{
             while(resultSet.next()){
                 Equipment eq=new Equipment();
                 eq.setName(resultSet.getString("equipmentName"));
+                eq.setBorrowed(resultSet.getBoolean("rented"));
                 equipment.add(eq);
             }
             resultSet.close();

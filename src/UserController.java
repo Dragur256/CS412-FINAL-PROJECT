@@ -25,6 +25,8 @@ public class UserController{
             String name=view.getNameField();
             Equipment eq=new Equipment();
             eq.setName(name);
+            eq.setBorrowed(view.getCheckboxState());
+            System.out.println(view.getCheckboxState());
             EquipmentModel.insertEquipment(eq);
             getEquipment();
         }

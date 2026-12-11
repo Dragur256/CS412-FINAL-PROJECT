@@ -57,6 +57,7 @@ public class Equipment{
     }
     public void prepareInsertStatement(PreparedStatement ps) throws SQLException{
         ps.setString(1,getName());
+        ps.setBoolean(2,isBorrowed());
     }
     public void prepareUpdateStatement(PreparedStatement ps,String newName) throws SQLException{
         ps.setString(1,newName);
@@ -70,7 +71,7 @@ public class Equipment{
     @Override
     public String toString(){
         if(borrowed){
-            return getName()+" - Borrowed by User "+checked.getUsername();
+            return getName()+" - Borrowed by unknown user.";
         }
         else{
             return getName()+" - Available for rental";
