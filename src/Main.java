@@ -6,7 +6,7 @@ public static void main(String[] args){
     tmpUser.setUsername("Bobby");
     tmpUser.setPassword("uma123");
     LoggedUser.loggedUsername=tmpUser.getUsername();
-    //LoggedUser.isAdmin=true;
+    LoggedUser.isAdmin=false;
     //UserController.registerUser(tmpUser);
     gui.initializeUI();
 }

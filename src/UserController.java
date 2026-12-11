@@ -18,6 +18,7 @@ public class UserController{
         view.AddEditButtonListener(new UpdateButtonListener());
         view.AddDeleteButtonListener(new DeleteButtonListener());
         view.AddRentButtonListener(new RentButtonListener());
+        view.AddReturnButtonListener(new ReturnButtonListener());
         getEquipment();
     }
     private class AddActionListenerAddEquipment implements ActionListener{
@@ -52,24 +53,46 @@ public class UserController{
         @Override
         public void actionPerformed(ActionEvent e){
             Equipment chosen=view.getSelectedAllEquipmentList();
-            String name=view.getNameField();
-            EquipmentModel.updateEquipment(chosen,name);
-            getEquipment();
+            if(chosen==null){
+                chosen=view.getSelectedRentedEquipmentList();
+            }
+            if(chosen!=null){
+                String name=view.getNameField();
+                EquipmentModel.updateEquipment(chosen,name);
+                getEquipment();
+            }
         }
     }
     private class DeleteButtonListener implements ActionListener{
         @Override
         public void actionPerformed(ActionEvent e){
             Equipment chosen=view.getSelectedAllEquipmentList();
-            EquipmentModel.deleteEquipment(chosen);
-            getEquipment();
+            if(chosen==null){
+                chosen=view.getSelectedRentedEquipmentList();
+            }
+            if(chosen!=null){
+                EquipmentModel.deleteEquipment(chosen);
+                getEquipment();
+            }
         }
     }
     private class RentButtonListener implements ActionListener{
         @Override
         public void actionPerformed(ActionEvent e){
             Equipment chosen=view.getSelectedAllEquipmentList();
+            LoggedUser usr=new LoggedUser();
+            chosen.setChecked(usr);
             EquipmentModel.rentEquipment(chosen);
+            getEquipment();
+        }
+    }
+    private class ReturnButtonListener implements ActionListener{
+        @Override
+        public void actionPerformed(ActionEvent e){
+            Equipment chosen=view.getSelectedRentedEquipmentList();
+            LoggedUser usr=new LoggedUser();
+            chosen.setChecked(usr);
+            EquipmentModel.returnEquipment(chosen);
             getEquipment();
         }
     }

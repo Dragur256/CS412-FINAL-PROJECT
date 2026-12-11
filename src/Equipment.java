@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class Equipment{
     private String name;
     private boolean borrowed;
-    private User checked;
+    private User checked=new User();
     public static ArrayList<Equipment> equipmentList=new ArrayList<>();
 
     public String getName(){
@@ -61,7 +61,8 @@ public class Equipment{
     }
     public void prepareUpdateStatement(PreparedStatement ps,String newName) throws SQLException{
         ps.setString(1,newName);
-        ps.setString(2,getName());
+        ps.setBoolean(2,isBorrowed());
+        ps.setString(3,getName());
     }
     public void prepareDeleteStatement(PreparedStatement ps) throws SQLException{
         ps.setString(1,getName());
@@ -71,11 +72,14 @@ public class Equipment{
         ps.setString(1,LoggedUser.loggedUsername);
         ps.setString(2,getName());
     }
+    public void prepareReturnStatement(PreparedStatement ps) throws SQLException{
+        ps.setString(1,getName());
+    }
 
     @Override
     public String toString(){
         if(borrowed){
-            return getName()+" - Borrowed by unknown user.";
+            return getName()+" - Borrowed by: "+checked.getUsername();
         }
         else{
             return getName()+" - Available for rental";

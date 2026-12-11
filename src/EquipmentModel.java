@@ -41,7 +41,7 @@ public class EquipmentModel{
         }
     }
     public static ArrayList<Equipment> getAllEquipment(){
-        String cmdSelect = "SELECT equipmentName,rented FROM equipment";
+        String cmdSelect = "SELECT equipmentName,rented,rentedUsrname FROM equipment";
         try{
             Statement statement=connection.createStatement();
             ResultSet resultSet=statement.executeQuery(cmdSelect);
@@ -50,6 +50,11 @@ public class EquipmentModel{
                 Equipment eq=new Equipment();
                 eq.setName(resultSet.getString("equipmentName"));
                 eq.setBorrowed(resultSet.getBoolean("rented"));
+                User user=new User();
+                if(resultSet.getString("rentedUsrname")!=null){
+                    user.setUsername(resultSet.getString("rentedUsrname"));
+                }
+                eq.setChecked(user);
                 equipment.add(eq);
             }
             resultSet.close();
@@ -59,7 +64,7 @@ public class EquipmentModel{
         return equipment;
     }
     public static void updateEquipment(Equipment eq,String newName){
-        String cmdUpdate="UPDATE equipment SET equipmentName=?,rented=1 WHERE equipmentName=?";
+        String cmdUpdate="UPDATE equipment SET equipmentName=?,rented=? WHERE equipmentName=?";
         try{
             PreparedStatement preparedStatement=connection.prepareStatement(cmdUpdate);
             eq.prepareUpdateStatement(preparedStatement,newName);
@@ -85,6 +90,17 @@ public class EquipmentModel{
         try{
             PreparedStatement preparedStatement=connection.prepareStatement(cmdRent);
             eq.prepareRentStatement(preparedStatement);
+            preparedStatement.execute();
+            System.out.println("RENTED "+eq.getName());
+        }catch(SQLException e){
+            throw new RuntimeException(e);
+        }
+    }
+    public static void returnEquipment(Equipment eq){
+        String cmdRent="UPDATE equipment SET rented=0,rentedUsrname=null WHERE equipmentName=?";
+        try{
+            PreparedStatement preparedStatement=connection.prepareStatement(cmdRent);
+            eq.prepareReturnStatement(preparedStatement);
             preparedStatement.execute();
             System.out.println("RENTED "+eq.getName());
         }catch(SQLException e){

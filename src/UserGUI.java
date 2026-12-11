@@ -89,19 +89,24 @@ public class UserGUI{
         equipmentListModel.clear();
         rentedModel.clear();
         for(Equipment e:equipment){
-            equipmentListModel.addElement(e);
             if(e.isBorrowed()){
                 rentedModel.addElement(e);
+            }
+            else{
+                equipmentListModel.addElement(e);
             }
         }
     }
     public Equipment getSelectedAllEquipmentList(){
         return equipmentList.getSelectedValue();
     }
+    public Equipment getSelectedRentedEquipmentList(){
+        return rentedList.getSelectedValue();
+    }
     public void AddSelectAllEquipmentListListener(ListSelectionListener listener){
         equipmentList.addListSelectionListener(listener);
     }
-    public void AddSelectRentedEquipmentListListener(ListSelectionListener listener){
+    public void AddSelectedRentedEquipmentListListener(ListSelectionListener listener){
         rentedList.addListSelectionListener(listener);
     }
     public void AddDeleteButtonListener(ActionListener listener){
