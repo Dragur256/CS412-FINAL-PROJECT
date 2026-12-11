@@ -58,4 +58,14 @@ public class Equipment{
     public void prepareInsertStatement(PreparedStatement ps) throws SQLException{
         ps.setString(1,getName());
     }
+
+    @Override
+    public String toString(){
+        if(borrowed){
+            return getName()+" - Borrowed by User "+checked.getUsername();
+        }
+        else{
+            return getName()+" - Available for rental";
+        }
+    }
 }

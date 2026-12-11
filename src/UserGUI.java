@@ -68,7 +68,7 @@ public class UserGUI{
     public void showEquipmentList(ArrayList<Equipment> equipment){
         equipmentListModel.clear();
         for(Equipment e:equipment){
-            equipmentListModel.addElement(e.getName());
+            equipmentListModel.addElement(e.toString());
         }
     }
 }
