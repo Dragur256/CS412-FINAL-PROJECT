@@ -1,3 +1,5 @@
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class User{
@@ -47,5 +49,9 @@ public class User{
             System.out.println("You are not renting that equipment");
             return null;
         }
+    }
+    public void prepareInsertStatement(PreparedStatement ps) throws SQLException{
+        ps.setString(1,getUsername());
+        ps.setString(2,getPassword());
     }
 }

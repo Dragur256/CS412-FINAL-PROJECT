@@ -18,7 +18,7 @@ public class EquipmentModel{
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 equipmentName TEXT NOT NULL,
                 rented BOOLEAN NOT NULL,
-                rentedUsrId INTEGER
+                rentedUsrname TEXT
                 )
                 """;
         try{
@@ -29,7 +29,7 @@ public class EquipmentModel{
         }
     }
     public static boolean insertEquipment(Equipment e){
-        String cmdInsert="INSERT INTO equipment (equipmentName,rented,rentedUsrId) VALUES(?,?,null);";
+        String cmdInsert="INSERT INTO equipment (equipmentName,rented,rentedUsrname) VALUES(?,?,null);";
         try{
             PreparedStatement preparedStatement=connection.prepareStatement(cmdInsert);
             e.prepareInsertStatement(preparedStatement);
@@ -76,6 +76,17 @@ public class EquipmentModel{
             eq.prepareDeleteStatement(preparedStatement);
             preparedStatement.execute();
             System.out.println("DELETED "+eq.getName());
+        }catch(SQLException e){
+            throw new RuntimeException(e);
+        }
+    }
+    public static void rentEquipment(Equipment eq){
+        String cmdRent="UPDATE equipment SET rented=1,rentedUsrname=? WHERE equipmentName=?";
+        try{
+            PreparedStatement preparedStatement=connection.prepareStatement(cmdRent);
+            eq.prepareRentStatement(preparedStatement);
+            preparedStatement.execute();
+            System.out.println("RENTED "+eq.getName());
         }catch(SQLException e){
             throw new RuntimeException(e);
         }

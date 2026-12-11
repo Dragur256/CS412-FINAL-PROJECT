@@ -1,4 +1,5 @@
 import javax.swing.*;
+import javax.swing.border.Border;
 import javax.swing.event.ListSelectionListener;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -8,8 +9,8 @@ import java.util.ArrayList;
 public class UserGUI{
     private JFrame jFrame;
     private JLabel myRentedLabel,rentedLabel,allLabel,checkboxLabel;
-    private JPanel mainPanel,adminPanel,namePanel,adminBar;
-    private JButton addButton,deleteButton,editButton;
+    private JPanel mainPanel,adminPanel,namePanel,adminBar,userBar;
+    private JButton addButton,deleteButton,editButton,rentButton,returnButton;
     private JScrollPane topPane,allEquipment;
     private JTextField nameField;
     private JCheckBox rentedBox;
@@ -26,6 +27,9 @@ public class UserGUI{
         adminBar=new JPanel();
         mainPanel=new JPanel();
         adminPanel=new JPanel();
+        userBar=new JPanel();
+        rentButton=new JButton("Rent Selected");
+        returnButton=new JButton("Return Selected");
         myRentedLabel=new JLabel("My Equipment:");
         rentedLabel=new JLabel("Rented Equipment:");
         checkboxLabel=new JLabel("Rented?");
@@ -50,11 +54,14 @@ public class UserGUI{
         adminBar.setLayout(new BorderLayout());
         adminBar.add(namePanel,BorderLayout.WEST);
         adminBar.add(adminPanel,BorderLayout.EAST);
-        adminBar.add(rentedLabel,BorderLayout.SOUTH);
+        userBar.setLayout(new FlowLayout(FlowLayout.LEFT));
+        userBar.add(rentButton);
+        userBar.add(returnButton);
 
         mainPanel.setLayout(new BoxLayout(mainPanel,BoxLayout.Y_AXIS));
         topPane.setPreferredSize(new Dimension(500,200));
         allEquipment.setPreferredSize(new Dimension(500,200));
+        mainPanel.add(rentedLabel);
         mainPanel.add(topPane);
         mainPanel.add(allLabel);
         mainPanel.add(allEquipment);
@@ -62,6 +69,9 @@ public class UserGUI{
         jFrame.setLayout(new BorderLayout());
         if(LoggedUser.isAdmin){
             jFrame.add(adminBar,BorderLayout.NORTH);
+        }
+        else{
+            jFrame.add(userBar,BorderLayout.NORTH);
         }
         jFrame.add(mainPanel, BorderLayout.CENTER);
         jFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -99,6 +109,12 @@ public class UserGUI{
     }
     public void AddEditButtonListener(ActionListener listener){
         editButton.addActionListener(listener);
+    }
+    public void AddRentButtonListener(ActionListener listener){
+        rentButton.addActionListener(listener);
+    }
+    public void AddReturnButtonListener(ActionListener listener){
+        returnButton.addActionListener(listener);
     }
     public void setNameField(String name){
         nameField.setText(name);

@@ -17,6 +17,7 @@ public class UserController{
         view.AddSelectAllEquipmentListListener(new EquipmentSelectListener());
         view.AddEditButtonListener(new UpdateButtonListener());
         view.AddDeleteButtonListener(new DeleteButtonListener());
+        view.AddRentButtonListener(new RentButtonListener());
         getEquipment();
     }
     private class AddActionListenerAddEquipment implements ActionListener{
@@ -63,5 +64,16 @@ public class UserController{
             EquipmentModel.deleteEquipment(chosen);
             getEquipment();
         }
+    }
+    private class RentButtonListener implements ActionListener{
+        @Override
+        public void actionPerformed(ActionEvent e){
+            Equipment chosen=view.getSelectedAllEquipmentList();
+            EquipmentModel.rentEquipment(chosen);
+            getEquipment();
+        }
+    }
+    public static void registerUser(User u){
+        UserModel.registerUser(u);
     }
 }

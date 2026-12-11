@@ -67,6 +67,10 @@ public class Equipment{
         ps.setString(1,getName());
         ps.setBoolean(2,borrowed);
     }
+    public void prepareRentStatement(PreparedStatement ps) throws SQLException{
+        ps.setString(1,LoggedUser.loggedUsername);
+        ps.setString(2,getName());
+    }
 
     @Override
     public String toString(){
