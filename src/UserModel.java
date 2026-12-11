@@ -1,7 +1,4 @@
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 public class UserModel{
     private static Connection connection;
@@ -19,7 +16,8 @@ public class UserModel{
                 CREATE TABLE IF NOT EXISTS user(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 username TEXT NOT NULL,
-                password TEXT NOT NULL
+                password TEXT NOT NULL,
+                type TEXT
                 )
                 """;
         try{
@@ -30,7 +28,7 @@ public class UserModel{
         }
     }
     public static void registerUser(User u){
-        String cmd="INSERT INTO user (username,password) VALUES(?,?)";
+        String cmd="INSERT INTO user (username,password,type) VALUES(?,?)";
         try{
             PreparedStatement preparedStatement=connection.prepareStatement(cmd);
             u.prepareInsertStatement(preparedStatement);
@@ -39,5 +37,39 @@ public class UserModel{
         }catch(SQLException e){
             throw new RuntimeException(e);
         }
+    }
+    public static User authenticate(String username, String password) {
+        User user = findUser(username);
+        if(user!=null&&user.getPassword().equals(password)){
+            return user;
+        }
+        return null;
+
+    }
+    private static User findUser(String username) {
+        String sql = """
+                SELECT username, password, type
+                FROM users
+                WHERE username = ?
+                """;
+
+        try {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, username);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+            if (resultSet.next()) {
+                return new User(
+                        resultSet.getString("username"),
+                        resultSet.getString("password"),
+                        resultSet.getString("type")
+                );
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Could not look up user", e);
+        }
+
+        return null;
     }
 }

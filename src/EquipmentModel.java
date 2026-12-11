@@ -18,7 +18,9 @@ public class EquipmentModel{
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 equipmentName TEXT NOT NULL,
                 rented BOOLEAN NOT NULL,
-                rentedUsrname TEXT
+                rentedUsrname TEXT,
+                checkoutDate TEXT,
+                checkinDate TEXT
                 )
                 """;
         try{
@@ -29,7 +31,7 @@ public class EquipmentModel{
         }
     }
     public static boolean insertEquipment(Equipment e){
-        String cmdInsert="INSERT INTO equipment (equipmentName,rented,rentedUsrname) VALUES(?,?,null);";
+        String cmdInsert="INSERT INTO equipment (equipmentName,rented,rentedUsrname,checkoutDate,checkinDate) VALUES(?,?,null,?,?);";
         try{
             PreparedStatement preparedStatement=connection.prepareStatement(cmdInsert);
             e.prepareInsertStatement(preparedStatement);

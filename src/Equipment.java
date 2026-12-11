@@ -1,11 +1,18 @@
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.chrono.ChronoLocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 
 public class Equipment{
     private String name;
     private boolean borrowed;
     private User checked=new User();
+    private DateTimeFormatter format=DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    private String checkoutTime=LocalDateTime.now().format(format).toString();
+    private String checkInTime=LocalDateTime.now().plusWeeks(1).format(format).toString();
     public static ArrayList<Equipment> equipmentList=new ArrayList<>();
 
     public String getName(){
@@ -58,6 +65,8 @@ public class Equipment{
     public void prepareInsertStatement(PreparedStatement ps) throws SQLException{
         ps.setString(1,getName());
         ps.setBoolean(2,isBorrowed());
+        ps.setString(3,checkoutTime);
+        ps.setString(4,checkInTime);
     }
     public void prepareUpdateStatement(PreparedStatement ps,String newName) throws SQLException{
         ps.setString(1,newName);
@@ -79,7 +88,7 @@ public class Equipment{
     @Override
     public String toString(){
         if(borrowed){
-            return getName()+" - Borrowed by: "+checked.getUsername();
+            return getName()+" - Borrowed by: "+checked.getUsername()+" on "+checkoutTime+" - Returns on "+checkInTime;
         }
         else{
             return getName()+" - Available for rental";

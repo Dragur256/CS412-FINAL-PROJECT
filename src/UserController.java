@@ -19,6 +19,7 @@ public class UserController{
         view.AddDeleteButtonListener(new DeleteButtonListener());
         view.AddRentButtonListener(new RentButtonListener());
         view.AddReturnButtonListener(new ReturnButtonListener());
+        view.AddSelectedRentedEquipmentListListener(new RentedSelectListener());
         getEquipment();
     }
     private class AddActionListenerAddEquipment implements ActionListener{
@@ -41,6 +42,19 @@ public class UserController{
         @Override
         public void valueChanged(ListSelectionEvent e){
             Equipment chosen=view.getSelectedAllEquipmentList();
+            view.clearRentedSelection();
+            if(!e.getValueIsAdjusting()){
+                if(chosen!=null){
+                    view.setNameField(chosen.toString().split(" - ")[0]);
+                }
+            }
+        }
+    }
+    private class RentedSelectListener implements ListSelectionListener{
+        @Override
+        public void valueChanged(ListSelectionEvent e){
+            Equipment chosen=view.getSelectedRentedEquipmentList();
+            view.clearAllSelection();
             if(!e.getValueIsAdjusting()){
                 if(chosen!=null){
                     view.setNameField(chosen.toString().split(" - ")[0]);

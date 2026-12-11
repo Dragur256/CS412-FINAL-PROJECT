@@ -127,4 +127,10 @@ public class UserGUI{
     public boolean getCheckboxState(){
         return rentedBox.isSelected();
     }
+    public void clearAllSelection(){
+        equipmentList.clearSelection();
+    }
+    public void clearRentedSelection(){
+        rentedList.clearSelection();
+    }
 }
