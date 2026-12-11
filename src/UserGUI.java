@@ -1,4 +1,5 @@
 import javax.swing.*;
+import javax.swing.event.ListSelectionListener;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.lang.reflect.Array;
@@ -70,5 +71,14 @@ public class UserGUI{
         for(Equipment e:equipment){
             equipmentListModel.addElement(e.toString());
         }
+    }
+    public String getSelectedAllEquipmentList(){
+        return equipmentList.getSelectedValue();
+    }
+    public void AddSelectAllEquipmentListListener(ListSelectionListener listener){
+        equipmentList.addListSelectionListener(listener);
+    }
+    public void setNameField(String name){
+        nameField.setText(name);
     }
 }

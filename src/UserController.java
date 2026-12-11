@@ -1,4 +1,6 @@
 import javax.swing.*;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -12,6 +14,7 @@ public class UserController{
         this.usrModel=new UserModel();
         this.equipmentModel=new EquipmentModel();
         view.setActionListenerAddButton(new AddActionListenerAddEquipment());
+        view.AddSelectAllEquipmentListListener(new EquipmentSelectListener());
         getEquipment();
     }
     private class AddActionListenerAddEquipment implements ActionListener{
@@ -27,5 +30,14 @@ public class UserController{
     private void getEquipment(){
         ArrayList<Equipment> equipment=EquipmentModel.getAllEquipment();
         view.showEquipmentList(equipment);
+    }
+    private class EquipmentSelectListener implements ListSelectionListener{
+        @Override
+        public void valueChanged(ListSelectionEvent e){
+            String chosen=view.getSelectedAllEquipmentList();
+            if(chosen!=null){
+                view.setNameField(chosen.split(" - ")[0]);
+            }
+        }
     }
 }
