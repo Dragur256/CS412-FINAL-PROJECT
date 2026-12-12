@@ -15,4 +15,7 @@ public static void main(String[] args){
     //UserController controller=new UserController(gui,tmpUser);
     UserController.registerUser(tmpUser);
     //gui.initializeUI();*/
+
+    // 17 hours over 2 days
+    // I am free.
 }
