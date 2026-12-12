@@ -47,7 +47,7 @@ public class User{
             System.out.println("Invalid password (can not be empty or null");
         }
         else{
-            this.password=username;
+            this.password=password;
         }
     }
 
@@ -74,5 +74,6 @@ public class User{
     public void prepareInsertStatement(PreparedStatement ps) throws SQLException{
         ps.setString(1,getUsername());
         ps.setString(2,getPassword());
+        ps.setString(3,getType());
     }
 }

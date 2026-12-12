@@ -90,7 +90,12 @@ public class UserGUI{
         rentedModel.clear();
         for(Equipment e:equipment){
             if(e.isBorrowed()){
-                rentedModel.addElement(e);
+                if(LoggedUser.isAdmin){
+                    rentedModel.addElement(e);
+                }
+                if(e.getChecked().getUsername().equals(LoggedUser.loggedUsername)){
+                    rentedModel.addElement(e);
+                }
             }
             else{
                 equipmentListModel.addElement(e);

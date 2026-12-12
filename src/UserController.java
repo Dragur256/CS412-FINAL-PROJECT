@@ -9,8 +9,17 @@ public class UserController{
     private UserGUI view;
     private UserModel usrModel;
     private EquipmentModel equipmentModel;
-    public UserController(UserGUI view){
+    private User user;
+    public UserController(UserGUI view,User user){
         this.view=view;
+        this.user=user;
+        LoggedUser.loggedUsername=user.getUsername();
+        if(user.getType().equals("user")){
+            LoggedUser.isAdmin=false;
+        }
+        else{
+            LoggedUser.isAdmin=true;
+        }
         this.usrModel=new UserModel();
         this.equipmentModel=new EquipmentModel();
         view.setActionListenerAddButton(new AddActionListenerAddEquipment());

@@ -28,7 +28,7 @@ public class UserModel{
         }
     }
     public static void registerUser(User u){
-        String cmd="INSERT INTO user (username,password,type) VALUES(?,?)";
+        String cmd="INSERT INTO user (username,password,type) VALUES(?,?,?)";
         try{
             PreparedStatement preparedStatement=connection.prepareStatement(cmd);
             u.prepareInsertStatement(preparedStatement);
@@ -49,7 +49,7 @@ public class UserModel{
     private static User findUser(String username) {
         String sql = """
                 SELECT username, password, type
-                FROM users
+                FROM user
                 WHERE username = ?
                 """;
 
