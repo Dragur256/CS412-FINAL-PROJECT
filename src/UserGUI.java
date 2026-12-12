@@ -10,7 +10,7 @@ public class UserGUI{
     private JFrame jFrame;
     private JLabel myRentedLabel,rentedLabel,allLabel,checkboxLabel;
     private JPanel mainPanel,adminPanel,namePanel,adminBar,userBar;
-    private JButton addButton,deleteButton,editButton,rentButton,returnButton;
+    private JButton addButton,deleteButton,editButton,rentButton,returnButton,logoutButton;
     private JScrollPane topPane,allEquipment;
     private JTextField nameField;
     private JCheckBox rentedBox;
@@ -27,6 +27,7 @@ public class UserGUI{
         adminBar=new JPanel();
         mainPanel=new JPanel();
         adminPanel=new JPanel();
+        logoutButton=new JButton("Logout");
         userBar=new JPanel();
         rentButton=new JButton("Rent Selected");
         returnButton=new JButton("Return Selected");
@@ -65,6 +66,7 @@ public class UserGUI{
         mainPanel.add(topPane);
         mainPanel.add(allLabel);
         mainPanel.add(allEquipment);
+        mainPanel.add(logoutButton);
 
         jFrame.setLayout(new BorderLayout());
         if(LoggedUser.isAdmin){
@@ -137,5 +139,11 @@ public class UserGUI{
     }
     public void clearRentedSelection(){
         rentedList.clearSelection();
+    }
+    public void addLogoutButtonListener(ActionListener listener){
+        logoutButton.addActionListener(listener);
+    }
+    public void dispose(){
+        jFrame.dispose();
     }
 }

@@ -29,6 +29,7 @@ public class UserController{
         view.AddRentButtonListener(new RentButtonListener());
         view.AddReturnButtonListener(new ReturnButtonListener());
         view.AddSelectedRentedEquipmentListListener(new RentedSelectListener());
+        view.addLogoutButtonListener(new LogoutButtonListener());
         getEquipment();
     }
     private class AddActionListenerAddEquipment implements ActionListener{
@@ -84,6 +85,14 @@ public class UserController{
                 EquipmentModel.updateEquipment(chosen,name);
                 getEquipment();
             }
+        }
+    }
+    private class LogoutButtonListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            view.dispose();
+            LoginPanel loginView = new LoginPanel();
+            new LoginController(loginView);
         }
     }
     private class DeleteButtonListener implements ActionListener{
