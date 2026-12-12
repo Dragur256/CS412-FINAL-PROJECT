@@ -30,6 +30,7 @@ public class UserController{
         view.AddReturnButtonListener(new ReturnButtonListener());
         view.AddSelectedRentedEquipmentListListener(new RentedSelectListener());
         view.addLogoutButtonListener(new LogoutButtonListener());
+        view.addRegisterButtonListener(new RegisterButtonListener());
         getEquipment();
     }
     private class AddActionListenerAddEquipment implements ActionListener{
@@ -93,6 +94,24 @@ public class UserController{
             view.dispose();
             LoginPanel loginView = new LoginPanel();
             new LoginController(loginView);
+        }
+    }
+    private class RegisterButtonListener implements ActionListener{
+        @Override
+        public void actionPerformed(ActionEvent e){
+            String username = view.getUsernameField();
+            String password = view.getPasswordField();
+            boolean admin=view.getAdminCheckbox();
+            if(!username.isEmpty()&&!password.isEmpty()){
+                if(admin){
+                    User newUser=new User(username,password,"admin");
+                    UserModel.registerUser(newUser);
+                }
+                else{
+                    User newUser=new User(username,password,"user");
+                    UserModel.registerUser(newUser);
+                }
+            }
         }
     }
     private class DeleteButtonListener implements ActionListener{
