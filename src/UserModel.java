@@ -32,6 +32,9 @@ public class UserModel{
         try{
             PreparedStatement preparedStatement=connection.prepareStatement(cmd);
             u.prepareInsertStatement(preparedStatement);
+            if(u.getUsername()==null||u.getPassword()==null){
+                throw new RuntimeException("Attempted to register an invalid user");
+            }
             preparedStatement.execute();
             System.out.println("REGISTERED USER: "+u.getUsername());
         }catch(SQLException e){
@@ -47,6 +50,9 @@ public class UserModel{
 
     }
     private static User findUser(String username) {
+        if(username==null){
+            return null;
+        }
         String sql = """
                 SELECT username, password, type
                 FROM user
