@@ -8,12 +8,12 @@ import java.util.ArrayList;
 
 public class UserGUI{
     private JFrame jFrame;
-    private JLabel myRentedLabel,rentedLabel,allLabel,checkboxLabel;
-    private JPanel mainPanel,adminPanel,namePanel,adminBar,userBar;
-    private JButton addButton,deleteButton,editButton,rentButton,returnButton,logoutButton;
+    private JLabel myRentedLabel,rentedLabel,allLabel,checkboxLabel,usernameLabel,passwordLabel,adminLabel;
+    private JPanel mainPanel,adminPanel,namePanel,adminBar,userBar,registerPanel;
+    private JButton addButton,deleteButton,editButton,rentButton,returnButton,logoutButton,registerButton;
     private JScrollPane topPane,allEquipment;
-    private JTextField nameField;
-    private JCheckBox rentedBox;
+    private JTextField nameField,usernameField,passwordField;
+    private JCheckBox rentedBox,adminBox;
     private JList<Equipment> equipmentList,rentedList;
     private DefaultListModel<Equipment> equipmentListModel,rentedModel;
     public UserGUI(){
@@ -23,12 +23,20 @@ public class UserGUI{
         equipmentList=new JList<>(equipmentListModel);
         rentedList=new JList<>(rentedModel);
         rentedBox=new JCheckBox();
+        adminBox=new JCheckBox();
+        usernameField=new JTextField(15);
+        registerButton=new JButton("Register user");
+        passwordField=new JTextField(15);
         namePanel=new JPanel();
         adminBar=new JPanel();
         mainPanel=new JPanel();
         adminPanel=new JPanel();
+        registerPanel=new JPanel();
         logoutButton=new JButton("Logout");
         userBar=new JPanel();
+        usernameLabel=new JLabel("Username: ");
+        passwordLabel=new JLabel("Password: ");
+        adminLabel=new JLabel("Admin? ");
         rentButton=new JButton("Rent Selected");
         returnButton=new JButton("Return Selected");
         myRentedLabel=new JLabel("My Equipment:");
@@ -68,9 +76,19 @@ public class UserGUI{
         mainPanel.add(allEquipment);
         mainPanel.add(logoutButton);
 
+        registerPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        registerPanel.add(usernameLabel);
+        registerPanel.add(usernameField);
+        registerPanel.add(passwordLabel);
+        registerPanel.add(passwordField);
+        registerPanel.add(adminLabel);
+        registerPanel.add(adminBox);
+        registerPanel.add(registerButton);
+
         jFrame.setLayout(new BorderLayout());
         if(LoggedUser.isAdmin){
             jFrame.add(adminBar,BorderLayout.NORTH);
+            jFrame.add(registerPanel,BorderLayout.SOUTH);
         }
         else{
             jFrame.add(userBar,BorderLayout.NORTH);
@@ -145,5 +163,17 @@ public class UserGUI{
     }
     public void dispose(){
         jFrame.dispose();
+    }
+    public String getUsernameField(){
+        return usernameField.getText();
+    }
+    public String getPasswordField(){
+        return passwordField.getText();
+    }
+    public boolean getAdminCheckbox(){
+        return adminBox.isSelected();
+    }
+    public void addRegisterButtonListener(ActionListener listener){
+        registerButton.addActionListener(listener);
     }
 }
